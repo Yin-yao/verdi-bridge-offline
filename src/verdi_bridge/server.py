@@ -3,7 +3,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from .stdio_mcp import FastMCP
 
 from .client import Client, Config
 

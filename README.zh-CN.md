@@ -31,6 +31,38 @@ https://github.com/user-attachments/assets/3294e374-5c43-4b67-8e20-b8a6f319d8f7
 
 [录制说明与真实调用记录](docs/agent-demo.md) · [安装教程](docs/video-walkthrough.md)
 
+## 离线零依赖版（Python 3.10+）
+
+本分支基于上游 [RuihongY/verdi_bridge](https://github.com/RuihongY/verdi_bridge) (v0.3.3, MIT) 改造：**移除了 `mcp`、`pydantic`、`pydantic-core` 等全部第三方依赖**，改用纯 Python 标准库实现 MCP over stdio 服务，并兼容 **Python 3.10+**。
+
+在无外网、无 `uv`/`uvx`、无内网 PyPI 或无 Rust 编译器的环境下，可直接通过以下 3 种方式使用：
+
+1. **免安装直接运行启动脚本（推荐）**：
+   ```sh
+   chmod +x bin/verdi-bridge
+   ./bin/verdi-bridge tcl-path
+   ./bin/verdi-bridge serve
+   ```
+   MCP 客户端配置示例：
+   ```json
+   {
+     "mcpServers": {
+       "verdi-bridge": {
+         "command": "/absolute/path/to/verdi-bridge-offline/bin/verdi-bridge",
+         "args": ["serve"]
+       }
+     }
+   }
+   ```
+2. **免安装通过 `PYTHONPATH` 运行**：
+   ```sh
+   PYTHONPATH=/absolute/path/to/verdi-bridge-offline/src python3 -m verdi_bridge serve
+   ```
+3. **无网本地安装**：
+   ```sh
+   pip install --no-build-isolation --no-deps .
+   ```
+
 ## 开始使用
 
 ```sh

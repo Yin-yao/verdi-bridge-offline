@@ -42,6 +42,38 @@ https://github.com/user-attachments/assets/b041c1bd-4be5-4040-b281-2f15001b1e35
 
 [How this was recorded](https://github.com/RuihongY/verdi_bridge/blob/main/docs/agent-demo.md) · [Installation tutorial](https://github.com/RuihongY/verdi_bridge/blob/main/docs/video-walkthrough.md)
 
+## Offline Zero-Dependency Edition (Python 3.10+)
+
+This repository is adapted from upstream [RuihongY/verdi_bridge](https://github.com/RuihongY/verdi_bridge) (v0.3.3, MIT): **all third-party dependencies (`mcp`, `pydantic`, `pydantic-core`) have been removed** in favor of a pure Python standard-library MCP stdio server, compatible with **Python 3.10+**.
+
+In air-gapped environments without `uv`/`uvx`, internal PyPI, or a Rust toolchain, run it directly in any of 3 ways:
+
+1. **Zero-install wrapper script (recommended)**:
+   ```sh
+   chmod +x bin/verdi-bridge
+   ./bin/verdi-bridge tcl-path
+   ./bin/verdi-bridge serve
+   ```
+   Example MCP client configuration:
+   ```json
+   {
+     "mcpServers": {
+       "verdi-bridge": {
+         "command": "/absolute/path/to/verdi-bridge-offline/bin/verdi-bridge",
+         "args": ["serve"]
+       }
+     }
+   }
+   ```
+2. **Zero-install via `PYTHONPATH`**:
+   ```sh
+   PYTHONPATH=/absolute/path/to/verdi-bridge-offline/src python3 -m verdi_bridge serve
+   ```
+3. **Offline local install**:
+   ```sh
+   pip install --no-build-isolation --no-deps .
+   ```
+
 ## Quick start
 
 ```sh

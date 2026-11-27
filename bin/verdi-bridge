@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SRC_DIR="$SCRIPT_DIR/../src"
+if [ -n "${PYTHONPATH:-}" ]; then
+  PYTHONPATH="$SRC_DIR:$PYTHONPATH"
+else
+  PYTHONPATH="$SRC_DIR"
+fi
+export PYTHONPATH
+exec "${VERDI_BRIDGE_PYTHON:-python3}" -m verdi_bridge "$@"
